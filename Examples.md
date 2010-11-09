@@ -73,3 +73,6 @@ look like before and after a conversion to use `decent_exposure`:
         respond_with(person)
       end
     end
+
+**Note on pluralization:**
+If your application does not distinguish between the plural and singular version of a model (e.g. equipment's and pluralization is 'equipment'), then the plugin will enter an infinite loop. Make sure you differentiate between the plural and singular form of your model by adding an inflection in your initializers.
