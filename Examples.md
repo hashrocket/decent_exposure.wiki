@@ -52,7 +52,7 @@ look like before and after a conversion to use `decent_exposure`:
     class PeopleController < ApplicationController
       respond_to :html, :xml, :json
 
-      expose(:company) { Company.find(params[:id]) }
+      expose(:company) { Company.find(params[:company_id]) }
       expose(:people) do
         company.people.where(params.except(:action, :controller, :format))
       end
