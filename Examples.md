@@ -64,7 +64,7 @@ look like before and after a conversion to use `decent_exposure`:
       end
 
       def update
-        person.update_attributes(params[:person])
+        person.save # the attributes are already set, so no need to `update_attributes`
         respond_with(person)
       end
 
