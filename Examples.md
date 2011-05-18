@@ -75,4 +75,9 @@ look like before and after a conversion to use `decent_exposure`:
     end
 
 **Note on pluralization:**
-If your application does not distinguish between the plural and singular version of a model (e.g. equipment's and pluralization is 'equipment'), then the plugin will enter an infinite loop. Make sure you differentiate between the plural and singular form of your model by adding an inflection in your initializers.
+If your application does not distinguish between the plural and singular version of a model (e.g. equipment's pluralization is 'equipment'), then the plugin will enter an infinite loop. 
+
+There are two options for resolution:
+
+1. differentiate between the plural and singular form of your model by adding an inflection in your initializers.
+1. name the exposure for the collection differently (e.g. company_equipment) and manually specify your scoping by providing a block to the singular resource. Do note that you lose the default behavior if you go this route. Given the effect of adding inflections on URI's, you may be okay with this tradeoff.
