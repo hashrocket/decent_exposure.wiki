@@ -1,4 +1,4 @@
-Here's a simple example of what a Rails controller with a nested resource migaaht
+Here's a simple example of what a Rails controller with a nested resource might
 look like before and after a conversion to use `decent_exposure`:
 
 ## Before
