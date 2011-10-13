@@ -80,7 +80,7 @@ end
 ```
 
 **Note on pluralization:**
-If your application does not distinguish between the plural and singular version of a model (e.g. equipment's pluralization is 'equipment'), then the plugin will enter an infinite loop.
+If your application does not distinguish between the plural and singular version of a model (e.g. equipment's pluralization is 'equipment'), then the plugin will attempt to constantize the method name and possibly throw an error.
 
 There are two options for resolution:
 
