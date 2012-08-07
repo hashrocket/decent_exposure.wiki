@@ -1,4 +1,4 @@
-To use with the strong_parameters plugin, add a strategy:
+To use with the [strong_parameters](https://github.com/rails/strong_parameters) plugin, add a strategy:
 
 ``` ruby
 class StrongParametersStrategy < DecentExposure::ActiveRecordWithEagerAttributesStrategy
