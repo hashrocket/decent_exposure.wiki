@@ -2,8 +2,8 @@ To use with the [strong_parameters](https://github.com/rails/strong_parameters) 
 
 ``` ruby
 class StrongParametersStrategy < DecentExposure::ActiveRecordWithEagerAttributesStrategy
-  def params_method
-    get? ? super : :"#{name.singularize}_params"
+  def attributes
+    controller.send(:"#{name.singularize}_params")
   end
 end
 ```
