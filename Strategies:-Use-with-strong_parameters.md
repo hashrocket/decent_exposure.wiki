@@ -2,8 +2,10 @@ To use with the [strong_parameters](https://github.com/rails/strong_parameters) 
 
 ``` ruby
 class StrongParametersStrategy < DecentExposure::ActiveRecordWithEagerAttributesStrategy
+  delegate :delete?, :to => :request
+
   def attributes
-    get? ? super : controller.send(:"#{name.singularize}_params")
+    (get? || delete?) ? super : controller.send(:"#{name.singularize}_params")
   end
 end
 ```
