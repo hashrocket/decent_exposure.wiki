@@ -1,4 +1,4 @@
-If you want to use [Draper]() together with Decent Exposure, you can use the following strategy:
+If you want to use the [Draper](https://github.com/drapergem/draper) gem together with Decent Exposure, you can use the following strategy:
 
 ```ruby
 class DecoratorStrategy < DecentExposure::ActiveRecordWithEagerAttributesStrategy
