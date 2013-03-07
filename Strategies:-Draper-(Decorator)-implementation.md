@@ -4,7 +4,7 @@ If you want to use the [Draper](https://github.com/drapergem/draper) gem togethe
 class DecoratorStrategy < DecentExposure::ActiveRecordWithEagerAttributesStrategy
 
   def resource
-    r = super.tap { |r| r.class.send(:include, Draper::Decoratable) }
+    r = super.tap { |r| r.class.send(:include, Draper::Decoratable) unless r.respond_to?(:decorate) }
     r.decorate
   end
 end
