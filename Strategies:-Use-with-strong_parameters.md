@@ -1,27 +1,49 @@
-To use with the [strong_parameters](https://github.com/rails/strong_parameters) plugin, add a strategy:
+This functionality is now built in.
 
-``` ruby
-class StrongParametersStrategy < DecentExposure::ActiveRecordWithEagerAttributesStrategy
-  delegate :delete?, :to => :request
+If you're using Rails 4 or the `strong_parameters` gem, just add the following to your ApplicationController:
 
-  def attributes
-    (get? || delete?) ? super : controller.send(:"#{name.singularize}_params")
+```ruby
+class ApplicationController
+  # ...
+  decent_configuration do
+    strategy DecentExposure::StrongParametersStrategy
   end
 end
 ```
 
-You can then use the strategy in your controller:
+**Note**: This strategy does *not* automatically assign attributes for you. Any exposure that you want to receive attribute assignment should mention a `attributes` method:
 
-``` ruby
-class UserController < ApplicationController
-  expose(:users)
-  expose(:user, strategy: StrongParametersStrategy)
-  
+```ruby
+class FooController
+  expose(:foo)
+  expose(:bar, attributes: :bar_params)
+
   private
 
-  # Name a private method #{exposure_name}_params
-  def user_params
-    params.require(:user).permit(:name, :age)
+  def bar_params
+    params.require(:bar).permit!
   end
 end
 ```
+
+In the controller above, `bar` would get attributes assigned on `PUT`, `POST`, and `PATCH` requests, while `foo` would not. Using this particular strategy requires opt-in attribute assignment.
+
+If you are transitioning from `DecentExposure::ActiveRecordWithEagerAttributes`, you might consider implementing a custom strategy:
+
+```ruby
+class ApplicationController
+  # ...
+  class StrongParametersWithEagerAttributesStrategy < DecentExposure::StrongParametersStrategy
+    def attributes
+      super
+      @attributes ||= params[inflector.param_key] || {}
+    end
+  end
+
+  decent_configuration do
+    strategy StrongParametersWithEagerAttributesStrategy
+  end
+end
+```
+
+This will raise `ActiveModel::ForbiddenAttributesError` for exposures that are receiving attributes, but for which you have not implemented a `strong_parameters`-style private method.
