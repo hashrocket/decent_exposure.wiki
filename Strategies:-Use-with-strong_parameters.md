@@ -28,7 +28,9 @@ end
 
 In the controller above, `bar` would get attributes assigned on `PUT`, `POST`, and `PATCH` requests, while `foo` would not. Using this particular strategy requires opt-in attribute assignment.
 
-If you are transitioning from `DecentExposure::ActiveRecordWithEagerAttributes`, you might consider implementing a custom strategy:
+# Transitioning from Rails 3
+
+If you are transitioning from Rails 3 and/or `DecentExposure::ActiveRecordWithEagerAttributes`, you might consider implementing a custom strategy:
 
 ```ruby
 class ApplicationController
