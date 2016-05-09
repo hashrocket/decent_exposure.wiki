@@ -9,6 +9,7 @@ end
 ```
 
 ### -v 3.x
+
 In version 3 plural helpers are not automatically generated. Now collections must be 
 explicitly exposed.
 
@@ -78,4 +79,22 @@ end
 
 ### -v 2.x
 
+```ruby
+class VerifiableStrategy < DecentExposure::Strategy
+  delegate :current_user, :to => :controller
+
+  def resource
+    instance = model.find(params[:id])
+    if current_user != instance.user
+      raise ActiveRecord::RecordNotFound
+    end
+    instance
+  end
+end
+
+class PostsController < ApplicationController
+  expose(:post, strategy: VerifiableStrategy)
+end
+```
+### -v 3.x
 
