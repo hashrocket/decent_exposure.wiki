@@ -20,7 +20,10 @@ end
 ```
 
 ## Expose options
-`expose(name, options = {}, &block)`
+
+```ruby
+expose(name, options = {}, &block)
+```
 
 ### -v 2.x
 
