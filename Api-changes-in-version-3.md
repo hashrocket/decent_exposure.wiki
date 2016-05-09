@@ -74,5 +74,8 @@ class PeopleController < ApplicationController
 end
 ```
 
+## Strategies
+
+### -v 2.x
 
 
