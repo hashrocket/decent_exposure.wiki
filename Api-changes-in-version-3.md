@@ -81,13 +81,15 @@ end
 
 ```ruby
 class CurrentUserStrategy < DecentExposure::Strategy
-  delegate :current_user, :to => :controller
+  delegate :current_user, to: :controller
 
   def resource
     instance = model.find(params[:id])
+
     if current_user != instance.user
       raise ActiveRecord::RecordNotFound
     end
+
     instance
   end
 end
@@ -102,9 +104,11 @@ end
 class PostsController < ApplicationController
   exposure_config :current_user_strategy, find: ->(id, scope){
     post = scope.find(id)
+
     if current_user != post.user
       raise ActiveRecord::RecordNotFound
     end
+
     post
   }
 
