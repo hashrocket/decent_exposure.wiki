@@ -21,6 +21,23 @@ attribute containing the finder method's unique identifier
 ## -v 3.x
 
 Use `:from` in place of `:ancestor` 
+Use `:build_params` in place of `:params`
+Use `:id` instead of `:finder_parameter`
 
+Instead of using `:finder` and `:finder_parameter` like this:
+
+```ruby
+class PeopleController < ApplicationController
+  expose(:people, finder: :find_by_slug, finder_parameter: :slug)
+end
+```
+
+This is now equivalent to:
+
+```
+class PeopleController < ApplicationController
+  expose :thing, find_by: :slug
+end
+```
 
 
