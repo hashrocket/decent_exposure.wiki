@@ -43,9 +43,20 @@ attribute containing the finder method's unique identifier
 
 ## -v 3.x
 
+* Possible options
+```ruby
+:fetch
+:id
+:find
+:build
+:build_params
+:scope
+:model
+:decorate
+```
+
 * Use `:from` in place of `:ancestor`
 * Use `:build_params` in place of `:params`
-* Use `:id` instead of `:finder_parameter` 
 
 Instead of using `:finder` and `:finder_parameter` like this:
 
