@@ -1,6 +1,6 @@
-# Plurals:
+## Plurals:
 
-## -v 2.x
+### -v 2.x
 
 ```ruby
 class Controller
@@ -8,7 +8,7 @@ class Controller
 end
 ```
 
-## -v 3.x
+### -v 3.x
 In version 3 plural helpers are not automatically generated. Now collections must be 
 explicitly exposed.
 
@@ -19,10 +19,9 @@ class Controller
 end
 ```
 
-## -v 2.x
-```ruby
-expose(name, options={}, &block)
-```
+## Attributes
+
+### -v 2.x
 
 * Possible options
 ```ruby
