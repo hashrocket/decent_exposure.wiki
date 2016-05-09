@@ -76,6 +76,7 @@ end
 ```
 
 ## Strategies
+Strategies from 2.x can now be implemented `::exposure_config`
 
 ### -v 2.x
 
