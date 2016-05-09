@@ -112,8 +112,6 @@ class PostsController < ApplicationController
     post
   }
 
-expose :thing, find: ->(id, scope){ scope.find(id) }
-
   expose :post, with: :current_user_strategy
 end
 ```
