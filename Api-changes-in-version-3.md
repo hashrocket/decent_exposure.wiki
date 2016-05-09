@@ -1,4 +1,4 @@
-## Plurals:
+## Plurals
 
 ### -v 2.x
 
@@ -19,7 +19,8 @@ class Controller
 end
 ```
 
-## Attributes
+## Expose options
+`expose(name, options = {}, &block)`
 
 ### -v 2.x
 
