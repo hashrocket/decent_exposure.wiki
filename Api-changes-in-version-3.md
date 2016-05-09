@@ -98,7 +98,7 @@ end
 ```
 ### -v 3.x
 
-``ruby
+```ruby
 class PostsController < ApplicationController
   exposure_config :current_user_strategy, find: ->(id, scope){
     post = scope.find(id)
