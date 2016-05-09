@@ -1,6 +1,24 @@
 ## -v 2.x
 
 ```ruby
+class Controller
+  expose(:person)
+end
+```
+
+## -v 3.x
+In version 3 plural helpers are not automatically generated. Now collections must be 
+explicitly exposed.
+
+```ruby
+class Controller
+  expose(:people, -> { Person.all })
+  expose(:person)
+end
+```
+
+## -v 2.x
+```ruby
 expose(name, options={}, &block)
 ```
 
@@ -36,8 +54,9 @@ This is now equivalent to:
 
 ```ruby
 class PeopleController < ApplicationController
-  expose :thing, find_by: :slug
+  expose :people, find_by: :slug, id: :slug
 end
 ```
+
 
 
