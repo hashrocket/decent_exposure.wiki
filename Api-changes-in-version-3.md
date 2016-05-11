@@ -192,3 +192,47 @@ class ThingController < ApplicationController
   expose :thing
 end
 ```
+
+## Update does not save any changes
+
+You need to explicitly call `thing.update(thing_paams)` instead of just `thing.save` on update controller action. Additionally you can remove the options `attributes`. So if you have this code:
+
+```ruby
+# v 2.x
+class ThingsController < ApplicationController
+  expose(:thing, attributes: :thing_params)
+
+  def update
+    if thing.save
+      redirect_to(thing)
+    else
+      render :edit
+    end
+  end
+
+  def thing_params
+    params.require(:thing)
+  end
+end
+```
+
+You need to change to something like:
+
+```ruby
+# v 3.x
+class ThingsController < ApplicationController
+  expose(:thing)
+
+  def update
+    if thing.update(thing_params)
+      redirect_to(thing)
+    else
+      render :edit
+    end
+  end
+
+  def thing_params
+    params.require(:thing)
+  end
+end
+```
