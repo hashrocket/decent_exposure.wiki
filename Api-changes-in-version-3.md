@@ -164,7 +164,9 @@ You can replace it with a simple scope:
 
 ```ruby
 # v 3.x
-expose :thing, scope: ->{ current_user.things }
+class ThingController < ApplicationController
+  expose :thing, scope: ->{ current_user.things }
+end
 ```
 
 For other usages `decent_configuration` was replaced by [exposure_config](https://github.com/hashrocket/decent_exposure#exposure_config) feature. Also you can move your `Strategy` code and expose it as `exposure_config`.
