@@ -171,3 +171,4 @@ end
 
 For other usages `decent_configuration` was replaced by [exposure_config](https://github.com/hashrocket/decent_exposure#exposure_config) feature. Also you can move your `Strategy` code and expose it as `exposure_config`.
 
+## undefined method `each' for #<Thing:0x007fbe048bbab8>
