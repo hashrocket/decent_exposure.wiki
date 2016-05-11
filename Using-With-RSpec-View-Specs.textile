@@ -1,29 +1,36 @@
-In my experience, with RSpec 2.7.1, you need to stub the view, not the controller.
+If you have a code like this:
 
-in app/posts_controller.rb:
-<pre><code>
+```ruby
+# app/controllers/posts_controller.rb
 class PostsController < ApplicationController
-  expose(:posts) { Post.all }
-  expose(:post)
-  ...
+  expose :posts, ->{ Post.all }
 end
-</code></pre>
-in app/views/posts/new.html.haml:
-<pre><code>
-= form_for post  do |f|
-  ....
-</code></pre>
-in spec/views/posts/new.html.haml_spec.rb:
-<pre><code>
-require 'spec_helper
-describe "posts/new.html.haml" do
-  before(:each) do
-    view.stub(:post).and_return(mock_model(Post))
-  end
-  it 'renders a form' do
-    render
-    rendered.should have_selector('form')
-  end
-end
-</code></pre>
+```
 
+```html
+<!-- app/views/posts/index.html.erb -->
+<table>
+  <tr><td>Title</td></tr>
+
+  <% posts.each do |post| %>
+    <tr><td><%= post.title %></td></tr>
+  <% end %>
+</table>
+```
+
+You can stub your `posts` like this:
+
+```ruby
+# spec/views/posts/index.html.erb_spec.rb
+require "rails_helper"
+
+RSpec.describe "posts/index" do
+  it "displays all posts" do
+    expect(controller).to receive(:posts).and_return([Post.new(title: 'Foo')])
+
+    render
+
+    expect(rendered).to match /Foo/
+  end
+end
+```
