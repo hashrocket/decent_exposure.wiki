@@ -172,3 +172,23 @@ end
 For other usages `decent_configuration` was replaced by [exposure_config](https://github.com/hashrocket/decent_exposure#exposure_config) feature. Also you can move your `Strategy` code and expose it as `exposure_config`.
 
 ## undefined method `each' for #<Thing:0x007fbe048bbab8>
+
+If you had this kind of code:
+
+```ruby
+# v 2.x
+class ThingController < ApplicationController
+  expose :things
+  expose :thing
+end
+```
+
+Now you need to explicitly define the plural way to fetch data. There is no more pluralization inflection in decent_exposure.
+
+```ruby
+# v 3.x
+class ThingController < ApplicationController
+  expose :things, ->{ Post.all }
+  expose :thing
+end
+```
