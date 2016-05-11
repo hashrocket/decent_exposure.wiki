@@ -116,3 +116,50 @@ class PostsController < ApplicationController
   expose :post, with: :current_user_strategy
 end
 ```
+
+## Problems you may face upgrading:
+
+### undefined method `decent_configuration'
+
+If you have set in your ApplicationController to work with strong parameters you can just remove this code:
+
+```ruby
+class ApplicationController < ActionController::Base
+  decent_configuration do
+    strategy DecentExposure::StrongParametersStrategy
+  end
+end
+```
+
+And you should implement explicitly your `#{exposed_thing}_params` method like:
+
+```ruby
+def thing_params
+  params.require(:thing).permit(:foo, :bar)
+end
+```
+
+If you had something like this Strategy:
+
+```ruby
+class VerifiableStrategy < DecentExposure::Strategy
+  delegate :current_user, :to => :controller
+
+  def resource
+    instance = model.find(params[:id])
+    if current_user != instance.user
+      raise ActiveRecord::RecordNotFound
+    end
+    instance
+  end
+end
+```
+
+You can replace it with a simple scope:
+
+```ruby
+expose :thing, scope: ->{ current_user.things }
+```
+
+For other usages `decent_configuration` was replaced by [exposure_config](https://github.com/hashrocket/decent_exposure#exposure_config) feature. Also you can move your `Strategy` code and expose it as `exposure_config`.
+
