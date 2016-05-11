@@ -124,6 +124,7 @@ end
 If you have set in your ApplicationController to work with strong parameters you can just remove this code:
 
 ```ruby
+# v 2.x
 class ApplicationController < ActionController::Base
   decent_configuration do
     strategy DecentExposure::StrongParametersStrategy
@@ -134,14 +135,18 @@ end
 And you should implement explicitly your `#{exposed_thing}_params` method like:
 
 ```ruby
-def thing_params
-  params.require(:thing).permit(:foo, :bar)
+# v 3.x
+class ThingController < ApplicationController
+  def thing_params
+    params.require(:thing).permit(:foo, :bar)
+  end
 end
 ```
 
 If you had something like this Strategy:
 
 ```ruby
+# v 2.x
 class VerifiableStrategy < DecentExposure::Strategy
   delegate :current_user, :to => :controller
 
@@ -158,6 +163,7 @@ end
 You can replace it with a simple scope:
 
 ```ruby
+# v 3.x
 expose :thing, scope: ->{ current_user.things }
 ```
 
