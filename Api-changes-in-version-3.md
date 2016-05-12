@@ -236,3 +236,16 @@ class ThingsController < ApplicationController
   end
 end
 ```
+
+## uninitialized constant MyModel
+
+If your model classes are scoped by a namespace like `Blog::Post` you must specify it on the expose call with `model`:
+
+```ruby
+# v 3.x
+class Blog::PostsController < ApplicationController
+  expose(:post, model: Blog::Post)
+end
+```
+
+
