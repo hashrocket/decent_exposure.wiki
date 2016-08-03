@@ -195,7 +195,7 @@ end
 
 ## Update does not save any changes
 
-You need to explicitly call `thing.update(thing_paams)` instead of just `thing.save` on update controller action. Additionally you can remove the options `attributes`. So if you have this code:
+You need to explicitly call `thing.update(thing_params)` instead of just `thing.save` on update controller action. Additionally you can remove the options `attributes`. So if you have this code:
 
 ```ruby
 # v 2.x
