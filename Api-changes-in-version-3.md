@@ -52,10 +52,15 @@ expose(name, options = {}, &block)
 :decorate
 ```
 
+In order to migrate consider:
+
 * Use `:from` in place of `:ancestor`
 * Use `:build_params` in place of `:params`
+* Remove `:attributes`
 
 The implementation of `build_params` will call `thing_params` (if you expose `thing`) just if it's not a **GET** request. That's because `thing_params` method should use Rails Strong Parameters which can require a parameter to be present. That's usually not the case for **GET** calls, which **query parameters** are usually optional. In this case you may define `build_params`.
+
+`:attributes` is not necessary anymore because **decent_exposure** will call your `thing_params` method if you define it. So there's no need for defining that anymore. If you still need to call another method consider to use `:build_params` options.
 
 Instead of using `:finder` and `:finder_parameter` like this:
 
