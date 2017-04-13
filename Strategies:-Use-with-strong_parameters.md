@@ -1,3 +1,5 @@
+# **NOTICE** - This is only valid for versions < 3
+
 This functionality is now built in.
 
 If you're using Rails 4 or the `strong_parameters` gem, just add the following to your ApplicationController:
