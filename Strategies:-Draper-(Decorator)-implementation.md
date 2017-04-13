@@ -1,3 +1,5 @@
+# **NOTICE** - This is only valid for versions < 3
+
 If you want to use the [Draper](https://github.com/drapergem/draper) gem together with Decent Exposure, you can use the following strategy:
 
 ```ruby
