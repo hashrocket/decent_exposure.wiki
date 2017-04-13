@@ -1,3 +1,5 @@
+# **NOTICE** - This is only valid for versions < 3
+
 Using `decent_exposure` together with `pundit`, you get something similar to the `load_and_authorize_resource` that `cancan` 'used' to have.
 
 Just use this custom strategy:
