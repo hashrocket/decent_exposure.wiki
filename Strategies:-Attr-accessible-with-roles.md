@@ -1,3 +1,5 @@
+# **NOTICE** - This document is valid for versions < 3
+
 If you need to do protected attributes on a per-role or per-controller basis, you can create a custom Strategy to handle the majority of cases. 
 
 For example, assuming you have something like the following in a `Post` model:
