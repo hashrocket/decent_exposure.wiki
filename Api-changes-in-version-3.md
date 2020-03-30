@@ -10,8 +10,7 @@ end
 
 ### -v 3.x
 
-In version 3 plural helpers are not automatically generated. Now collections must be 
-explicitly exposed.
+In version 3, plural helpers are not automatically generated. Now collections must be explicitly exposed. Singular exposures are also no longer scoped by the plural exposure as it previously had.
 
 ```ruby
 class Controller
@@ -250,5 +249,4 @@ class Blog::PostsController < ApplicationController
   expose(:post, model: Blog::Post)
 end
 ```
-
 
